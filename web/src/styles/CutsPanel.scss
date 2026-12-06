@@ -1,0 +1,361 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.cuts-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+
+  &__fades {
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, 0.02);
+    border-bottom: 1px solid $border-subtle;
+  }
+
+  &__fades-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: $text-secondary;
+    margin-bottom: 8px;
+  }
+
+  &__audio-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 500;
+    color: $text-secondary;
+    cursor: pointer;
+
+    input {
+      accent-color: $accent-primary;
+    }
+  }
+
+  &__fades-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  &__fade-field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: $bg-input;
+    border: 1px solid $border-default;
+    border-radius: $radius-sm;
+    padding: 5px 8px;
+    font-size: 12px;
+    color: $text-secondary;
+  }
+
+  &__fade-input {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+
+    input {
+      @include mono-nums;
+      width: 48px;
+      background: transparent;
+      border: none;
+      outline: none;
+      text-align: right;
+      color: $text-primary;
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+  }
+
+  &__unit {
+    color: $text-muted;
+    font-size: 11px;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 8px;
+    padding: 9px 12px;
+    border-bottom: 1px solid $border-subtle;
+  }
+
+  &__add-btn {
+    @include button-base;
+    flex: 1;
+    padding: 6px 10px;
+    font-size: 12px;
+
+    &--accent {
+      flex: 0 0 auto;
+      background: $accent-primary-dim;
+      border-color: rgba(56, 189, 248, 0.45);
+      color: $accent-primary-hover;
+    }
+  }
+
+  &__summary {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 10px 12px 2px;
+    padding: 8px 10px;
+    border-radius: $radius-sm;
+    background: rgba(56, 189, 248, 0.07);
+    border: 1px solid rgba(56, 189, 248, 0.18);
+    font-size: 11.5px;
+    color: #cbd5e1;
+    line-height: 1.45;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  &__summary-icon {
+    color: $accent-primary;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  &__list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 10px 12px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    @include custom-scrollbar;
+  }
+
+  &__empty {
+    padding: 28px 14px;
+    text-align: center;
+    color: $text-muted;
+    font-size: 12.5px;
+
+    code {
+      @include mono-nums;
+      background: $bg-surface;
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: $text-secondary;
+    }
+  }
+}
+
+.cut-card {
+  background: $bg-surface;
+  border: 1px solid $border-subtle;
+  border-radius: $radius-md;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, opacity 0.14s ease;
+
+  &:hover {
+    border-color: $border-default;
+    background: $bg-surface-hover;
+  }
+
+  &.is-selected {
+    border-color: rgba(56, 189, 248, 0.65);
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+  }
+
+  &.is-disabled {
+    opacity: 0.56;
+    border-style: dashed;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  &__header-left,
+  &__header-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+
+    input {
+      accent-color: $cut-red;
+      cursor: pointer;
+    }
+  }
+
+  &__index {
+    @include mono-nums;
+    font-size: 11px;
+    font-weight: 600;
+    color: $text-muted;
+  }
+
+  &__category {
+    font-size: 10.5px;
+    font-weight: 600;
+    border: 1px solid;
+    border-radius: 999px;
+    padding: 1px 7px;
+    outline: none;
+    cursor: pointer;
+
+    option {
+      background: $bg-panel;
+      color: $text-primary;
+    }
+  }
+
+  &__ai-tag {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: $accent-primary;
+    background: $accent-primary-dim;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  &__dur {
+    @include mono-nums;
+    font-size: 11px;
+    font-weight: 600;
+    color: $cut-red-bright;
+  }
+
+  &__icon-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 5px;
+    display: grid;
+    place-items: center;
+    color: $text-secondary;
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: $text-primary;
+    }
+
+    &--play {
+      background: rgba(56, 189, 248, 0.15);
+      color: $accent-primary-hover;
+
+      &:hover {
+        background: rgba(56, 189, 248, 0.3);
+        color: #ffffff;
+      }
+    }
+
+    &--danger:hover {
+      background: rgba(239, 68, 68, 0.2);
+      color: $cut-red-bright;
+    }
+  }
+
+  &__label-input {
+    width: 100%;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    padding: 2px 4px;
+    margin: 0 -4px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: $text-primary;
+    outline: none;
+
+    &:hover,
+    &:focus {
+      background: $bg-input;
+      border-color: $border-default;
+    }
+  }
+
+  &__reason {
+    margin: 0;
+    font-size: 11.5px;
+    color: $text-secondary;
+    line-height: 1.4;
+  }
+
+  &__times {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    padding-top: 4px;
+    border-top: 1px solid $border-subtle;
+  }
+
+  &__time-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    background: $bg-input;
+    border: 1px solid $border-subtle;
+    border-radius: 5px;
+    padding: 2px 4px;
+  }
+
+  &__time-lbl {
+    font-size: 9.5px;
+    text-transform: uppercase;
+    color: $text-muted;
+    margin-right: 2px;
+  }
+
+  &__time-input {
+    @include mono-nums;
+    width: 58px;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 11px;
+    text-align: center;
+    color: $text-primary;
+  }
+
+  &__nudge {
+    width: 17px;
+    height: 18px;
+    border-radius: 3px;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    color: $text-muted;
+    cursor: pointer;
+
+    &:hover {
+      background: $bg-surface-hover;
+      color: $text-primary;
+    }
+  }
+
+  &__time-arrow {
+    color: $text-muted;
+    font-size: 11px;
+  }
+}

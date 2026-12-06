@@ -1,0 +1,84 @@
+@use 'variables' as *;
+
+.app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: $bg-canvas;
+  overflow: hidden;
+
+  &__error-banner {
+    padding: 8px 16px;
+    background: rgba(239, 68, 68, 0.16);
+    border-bottom: 1px solid rgba(239, 68, 68, 0.35);
+    color: #fecaca;
+    font-size: 12.5px;
+    flex-shrink: 0;
+  }
+
+  &__workspace {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    overflow: hidden;
+  }
+
+  &__stage {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+  }
+
+  &__sidebar {
+    width: $sidebar-width;
+    min-width: 340px;
+    max-width: 460px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    background: $bg-panel;
+    border-left: 1px solid $border-default;
+    min-height: 0;
+  }
+
+  &__sidebar-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid $border-subtle;
+    flex-shrink: 0;
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: $text-muted;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+
+      &:hover {
+        color: $text-secondary;
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      &.is-active {
+        color: $accent-primary-hover;
+        border-bottom-color: $accent-primary;
+        background: rgba(56, 189, 248, 0.05);
+      }
+    }
+  }
+
+  &__sidebar-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+}

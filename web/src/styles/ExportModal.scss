@@ -1,0 +1,315 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 7, 11, 0.72);
+  backdrop-filter: blur(5px);
+  display: grid;
+  place-items: center;
+  z-index: 100;
+  padding: 20px;
+}
+
+.export-modal {
+  width: 100%;
+  max-width: 580px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  background: $bg-panel;
+  border: 1px solid $border-default;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-lg;
+  overflow: hidden;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid $border-subtle;
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: $accent-primary;
+
+    h2 {
+      margin: 0;
+      font-size: 15px;
+      color: $text-primary;
+    }
+  }
+
+  &__close {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    color: $text-secondary;
+    cursor: pointer;
+
+    &:hover {
+      background: $bg-surface;
+      color: $text-primary;
+    }
+  }
+
+  &__body {
+    padding: 16px 18px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    @include custom-scrollbar;
+  }
+
+  &__summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    background: $bg-surface;
+    border: 1px solid $border-subtle;
+    border-radius: $radius-md;
+    padding: 10px 12px;
+
+    > div {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+
+      span {
+        font-size: 11px;
+        color: $text-muted;
+      }
+
+      strong {
+        @include mono-nums;
+        font-size: 14px;
+        color: $text-primary;
+
+        &.is-red {
+          color: $cut-red-bright;
+        }
+
+        &.is-teal {
+          color: $kept-teal;
+        }
+      }
+    }
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    label {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: $text-secondary;
+    }
+
+    input,
+    select {
+      background: $bg-input;
+      border: 1px solid $border-default;
+      border-radius: $radius-sm;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      color: $text-primary;
+      outline: none;
+
+      &:focus {
+        border-color: $accent-primary;
+      }
+    }
+  }
+
+  &__toggles {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: $text-secondary;
+      cursor: pointer;
+
+      input {
+        accent-color: $accent-primary;
+      }
+    }
+  }
+
+  &__job {
+    padding: 10px 12px;
+    border-radius: $radius-md;
+    background: $bg-surface;
+    border: 1px solid $border-default;
+
+    &--completed {
+      border-color: rgba(34, 197, 94, 0.4);
+      background: rgba(34, 197, 94, 0.08);
+    }
+
+    &--failed {
+      border-color: rgba(239, 68, 68, 0.45);
+      background: rgba(239, 68, 68, 0.08);
+    }
+  }
+
+  &__job-top {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    font-weight: 500;
+    margin-bottom: 7px;
+  }
+
+  &__pct {
+    @include mono-nums;
+    margin-left: auto;
+    font-weight: 600;
+  }
+
+  &__bar {
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+
+    > div {
+      height: 100%;
+      background: linear-gradient(90deg, #0ea5e9, #2dd4bf);
+      transition: width 0.2s ease;
+    }
+  }
+
+  &__error {
+    margin: 8px 0 0;
+    font-size: 12px;
+    color: #fca5a5;
+  }
+
+  &__logs {
+    @include mono-nums;
+    margin: 8px 0 0;
+    padding: 7px 9px;
+    border-radius: 5px;
+    background: rgba(0, 0, 0, 0.35);
+    font-size: 10.5px;
+    color: $text-muted;
+    white-space: pre-wrap;
+    word-break: break-all;
+    max-height: 82px;
+    overflow-y: auto;
+  }
+
+  &__exports {
+    border-top: 1px solid $border-subtle;
+    padding-top: 12px;
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: $text-secondary;
+    }
+
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: $bg-surface;
+      border: 1px solid $border-subtle;
+      border-radius: $radius-sm;
+      padding: 7px 10px;
+    }
+  }
+
+  &__exp-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
+    strong {
+      font-size: 12px;
+      color: $text-primary;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    span {
+      @include mono-nums;
+      font-size: 11px;
+      color: $text-muted;
+    }
+  }
+
+  &__exp-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  &__small-btn {
+    @include button-base;
+    padding: 4px 8px;
+    font-size: 11.5px;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 18px;
+    border-top: 1px solid $border-subtle;
+    background: rgba(0, 0, 0, 0.15);
+  }
+
+  &__btn {
+    @include button-base;
+    padding: 7px 14px;
+
+    &--primary {
+      background: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 100%);
+      border-color: rgba(56, 189, 248, 0.55);
+      color: #ffffff;
+      font-weight: 600;
+    }
+  }
+}

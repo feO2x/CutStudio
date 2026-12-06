@@ -1,0 +1,232 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.topbar {
+  height: $topbar-height;
+  min-height: $topbar-height;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 14px;
+  background: $bg-panel;
+  border-bottom: 1px solid $border-subtle;
+  z-index: 20;
+
+  &__left,
+  &__center,
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__left {
+    min-width: 0;
+    flex: 1 1 320px;
+  }
+
+  &__center {
+    flex: 0 0 auto;
+  }
+
+  &__right {
+    flex: 1 1 260px;
+    justify-content: flex-end;
+  }
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-right: 10px;
+    border-right: 1px solid $border-subtle;
+    flex-shrink: 0;
+  }
+
+  &__logo {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+    color: #0b0e14;
+    box-shadow: 0 2px 10px rgba(56, 189, 248, 0.35);
+  }
+
+  &__title {
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: -0.02em;
+    color: $text-primary;
+  }
+
+  &__video-picker {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: $bg-input;
+    border: 1px solid $border-default;
+    border-radius: $radius-sm;
+    padding: 3px 6px 3px 9px;
+    min-width: 0;
+    max-width: 380px;
+
+    select {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: $text-primary;
+      font-size: 12.5px;
+      font-weight: 500;
+      min-width: 0;
+      max-width: 310px;
+      text-overflow: ellipsis;
+      cursor: pointer;
+
+      option {
+        background: $bg-panel;
+        color: $text-primary;
+      }
+    }
+  }
+
+  &__picker-icon {
+    color: $text-muted;
+    flex-shrink: 0;
+  }
+
+  &__stats {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: $bg-surface;
+    border: 1px solid $border-subtle;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 12px;
+  }
+
+  &__stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  &__stat-label {
+    color: $text-muted;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  &__stat-val {
+    @include mono-nums;
+    color: $text-secondary;
+    font-weight: 600;
+  }
+
+  &__stat--final .topbar__stat-val {
+    color: $kept-teal;
+  }
+
+  &__arrow {
+    color: $text-muted;
+  }
+
+  &__removed {
+    @include mono-nums;
+    font-size: 11px;
+    font-weight: 600;
+    color: $cut-red-bright;
+    background: rgba(239, 68, 68, 0.14);
+    padding: 1px 6px;
+    border-radius: 999px;
+  }
+
+  &__divider {
+    width: 1px;
+    height: 12px;
+    background: $border-default;
+  }
+
+  &__cuts-count {
+    @include mono-nums;
+    color: $text-secondary;
+    font-weight: 500;
+  }
+
+  &__history {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  &__icon-btn {
+    @include button-base;
+    padding: 5px 7px;
+    background: transparent;
+    border-color: transparent;
+    color: $text-secondary;
+
+    &:hover:not(:disabled) {
+      background: $bg-surface;
+      color: $text-primary;
+      border-color: $border-default;
+    }
+  }
+
+  &__save {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    color: $text-muted;
+    min-width: 62px;
+    justify-content: flex-end;
+
+    &--saved {
+      color: $success-green;
+    }
+
+    &--saving {
+      color: $accent-primary;
+    }
+
+    &--error {
+      color: $cut-red-bright;
+    }
+  }
+
+  &__btn {
+    @include button-base;
+    padding: 6px 12px;
+
+    &--primary {
+      background: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 100%);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 2px 10px rgba(14, 165, 233, 0.25);
+
+      &:hover:not(:disabled) {
+        background: linear-gradient(135deg, #38bdf8 0%, #60a5fa 100%);
+        border-color: rgba(125, 211, 252, 0.7);
+      }
+    }
+  }
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

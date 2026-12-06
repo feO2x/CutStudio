@@ -1,0 +1,41 @@
+# Video & audio media files (keep repository lightweight and reusable)
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.m4v
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+
+# Per-video generated workspace (transcripts, waveforms, thumbnails, cuts, caches)
+/.work/
+/exports/
+/models/
+*.bin
+
+# .NET build outputs
+bin/
+obj/
+*.user
+*.suo
+.vs/
+server/wwwroot/
+
+# Node / Frontend
+node_modules/
+web/dist/
+web/.vite/
+*.tsbuildinfo
+*.local
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/*
+!.vscode/extensions.json
