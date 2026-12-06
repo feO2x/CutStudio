@@ -33,7 +33,8 @@ const DEFAULT_SETTINGS: EditSettings = {
   fadeAudio: true,
   cutAudioFadeMs: 25,
   normalizeAudio: false,
-  encoder: 'h264_videotoolbox',
+  encoder: 'libx264',
+  crf: 23,
 };
 
 export function App() {

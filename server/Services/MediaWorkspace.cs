@@ -177,7 +177,8 @@ public sealed class MediaWorkspace
             FadeInSeconds = Math.Clamp(Math.Round(cuts.Settings.FadeInSeconds, 2), 0, 10),
             FadeOutSeconds = Math.Clamp(Math.Round(cuts.Settings.FadeOutSeconds, 2), 0, 10),
             CutAudioFadeMs = Math.Clamp(cuts.Settings.CutAudioFadeMs, 0, 200),
-            Encoder = string.IsNullOrWhiteSpace(cuts.Settings.Encoder) ? "h264_videotoolbox" : cuts.Settings.Encoder.Trim()
+            Encoder = string.IsNullOrWhiteSpace(cuts.Settings.Encoder) ? "libx264" : cuts.Settings.Encoder.Trim(),
+            Crf = Math.Clamp(cuts.Settings.Crf <= 0 ? 23 : cuts.Settings.Crf, 16, 32)
         };
 
         var updated = cuts with

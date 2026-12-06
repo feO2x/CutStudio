@@ -158,8 +158,25 @@ export function ExportModal({
                 disabled={isRunning}
                 onChange={(e) => onUpdateSettings({ encoder: e.target.value })}
               >
-                <option value="h264_videotoolbox">H.264 VideoToolbox (Apple Silicon Hardware · Fast)</option>
-                <option value="libx264">H.264 libx264 (Software CRF 19 · Compact)</option>
+                <option value="libx264">H.264 libx264 (Constant Quality · Recommended)</option>
+                <option value="h264_videotoolbox">H.264 VideoToolbox (Apple Silicon Hardware · Quality VBR)</option>
+              </select>
+            </div>
+
+            <div className="export-modal__field">
+              <label htmlFor="export-crf">Quality / File Size</label>
+              <select
+                id="export-crf"
+                value={settings.crf || 23}
+                disabled={isRunning}
+                onChange={(e) =>
+                  onUpdateSettings({ crf: Number.parseInt(e.target.value, 10) || 23 })
+                }
+              >
+                <option value={20}>High (CRF 20 · Larger)</option>
+                <option value={23}>Balanced (CRF 23 · Recommended)</option>
+                <option value={25}>Compact (CRF 25 · Smaller)</option>
+                <option value={28}>Smallest (CRF 28 · Web/LMS)</option>
               </select>
             </div>
           </div>

@@ -20,6 +20,7 @@ public sealed record VideoMetadata(
     string VideoCodec,
     string AudioCodec,
     long Bitrate,
+    long AudioBitrate,
     int SampleRate,
     int Channels,
     string ColorSpace);
@@ -65,7 +66,8 @@ public sealed record EditSettings
     public bool FadeAudio { get; init; } = true;
     public int CutAudioFadeMs { get; init; } = 25;
     public bool NormalizeAudio { get; init; } = false;
-    public string Encoder { get; init; } = "h264_videotoolbox";
+    public string Encoder { get; init; } = "libx264";
+    public int Crf { get; init; } = 23;
 }
 
 public sealed record ProjectCuts

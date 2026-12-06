@@ -16,6 +16,7 @@ export interface VideoMetadata {
   videoCodec: string;
   audioCodec: string;
   bitrate: number;
+  audioBitrate: number;
   sampleRate: number;
   channels: number;
   colorSpace: string;
@@ -62,7 +63,8 @@ export interface EditSettings {
   fadeAudio: boolean;
   cutAudioFadeMs: number;
   normalizeAudio: boolean;
-  encoder: 'h264_videotoolbox' | 'libx264' | string;
+  encoder: 'libx264' | 'h264_videotoolbox' | string;
+  crf: number;
 }
 
 export interface ProjectCuts {

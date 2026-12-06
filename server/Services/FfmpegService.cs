@@ -53,7 +53,8 @@ public sealed partial class FfmpegService
                 var cached = await JsonSerializer.DeserializeAsync<CachedMetadata>(fs, MediaWorkspace.JsonOptions, ct);
                 if (cached is not null &&
                     cached.SizeBytes == video.SizeBytes &&
-                    cached.LastModifiedUtc == video.LastModifiedUtc)
+                    cached.LastModifiedUtc == video.LastModifiedUtc &&
+                    (cached.Metadata.AudioBitrate > 0 || cached.Metadata.AudioCodec == "none"))
                 {
                     return cached.Metadata;
                 }
@@ -97,6 +98,7 @@ public sealed partial class FfmpegService
         var bitrate = ParseLong(format, "bit_rate");
 
         int width = 0, height = 0, sampleRate = 48000, channels = 2;
+        long audioBitrate = 0;
         double fps = 25.0;
         string videoCodec = "unknown", audioCodec = "none", colorSpace = "bt709";
 
@@ -119,6 +121,7 @@ public sealed partial class FfmpegService
                 else if (codecType == "audio" && audioCodec == "none")
                 {
                     audioCodec = s.TryGetProperty("codec_name", out var acEl) ? acEl.GetString() ?? "aac" : "aac";
+                    audioBitrate = ParseLong(s, "bit_rate");
                     sampleRate = (int)ParseLong(s, "sample_rate");
                     if (sampleRate <= 0) sampleRate = 48000;
                     channels = s.TryGetProperty("channels", out var chEl) ? chEl.GetInt32() : 2;
@@ -134,6 +137,7 @@ public sealed partial class FfmpegService
             VideoCodec: videoCodec,
             AudioCodec: audioCodec,
             Bitrate: bitrate,
+            AudioBitrate: audioBitrate,
             SampleRate: sampleRate,
             Channels: channels,
             ColorSpace: colorSpace);
@@ -584,14 +588,16 @@ public sealed partial class FfmpegService
             psi.ArgumentList.Add("[aout]");
         }
 
+        var crf = Math.Clamp(settings.Crf <= 0 ? 23 : settings.Crf, 16, 32);
         var useVideoToolbox = string.Equals(settings.Encoder, "h264_videotoolbox", StringComparison.OrdinalIgnoreCase);
         if (useVideoToolbox)
         {
-            var targetBitrate = Math.Clamp((long)(Math.Max(meta.Bitrate, 2_000_000) * 1.4), 3_000_000, 12_000_000);
+            // Constant-quality VBR instead of fixed bitrate so static slides stay compact
+            var vtQuality = Math.Clamp((int)Math.Round(116.0 - crf * 2.8), 35, 75);
             psi.ArgumentList.Add("-c:v");
             psi.ArgumentList.Add("h264_videotoolbox");
-            psi.ArgumentList.Add("-b:v");
-            psi.ArgumentList.Add(targetBitrate.ToString(inv));
+            psi.ArgumentList.Add("-q:v");
+            psi.ArgumentList.Add(vtQuality.ToString(inv));
             psi.ArgumentList.Add("-allow_sw");
             psi.ArgumentList.Add("1");
             psi.ArgumentList.Add("-profile:v");
@@ -602,9 +608,9 @@ public sealed partial class FfmpegService
             psi.ArgumentList.Add("-c:v");
             psi.ArgumentList.Add("libx264");
             psi.ArgumentList.Add("-crf");
-            psi.ArgumentList.Add("19");
+            psi.ArgumentList.Add(crf.ToString(inv));
             psi.ArgumentList.Add("-preset");
-            psi.ArgumentList.Add("fast");
+            psi.ArgumentList.Add("medium");
         }
 
         psi.ArgumentList.Add("-pix_fmt");
@@ -624,10 +630,15 @@ public sealed partial class FfmpegService
 
         if (hasAudio)
         {
+            // Avoid inflating audio bitrate above the source stream (e.g. keep 128k for 128k source)
+            var targetAudioKbps = meta.AudioBitrate > 0
+                ? Math.Clamp((int)Math.Round(meta.AudioBitrate / 1000.0), 96, 192)
+                : 128;
+
             psi.ArgumentList.Add("-c:a");
             psi.ArgumentList.Add("aac");
             psi.ArgumentList.Add("-b:a");
-            psi.ArgumentList.Add("192k");
+            psi.ArgumentList.Add($"{targetAudioKbps}k");
             psi.ArgumentList.Add("-ar");
             psi.ArgumentList.Add(meta.SampleRate.ToString(inv));
             psi.ArgumentList.Add("-ac");
