@@ -530,7 +530,13 @@ public sealed partial class FfmpegService
         {
             var aFinalChain = new List<string>();
             if (settings.NormalizeAudio)
+            {
                 aFinalChain.Add("loudnorm=I=-16:TP=-1.5:LRA=11");
+                // loudnorm internally upsamples to 192 kHz and can emit non-monotonic PTS after concat;
+                // resample back to source rate and regenerate clean sample-based PTS before fades/AAC.
+                aFinalChain.Add($"aresample={meta.SampleRate.ToString(inv)}");
+                aFinalChain.Add("asetpts=N/SR/TB");
+            }
 
             if (settings.FadeAudio)
             {
